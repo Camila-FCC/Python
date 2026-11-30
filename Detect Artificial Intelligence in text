@@ -1,0 +1,52 @@
+import re
+def detect_ai(text):
+
+    text_list = list(text)
+    
+    dashes_ai = len(list(filter(lambda x : x == "-", text_list)))
+
+    par_ai_open = len(list(filter(lambda x : x == "(", text_list)))
+
+    par_ai_close = len(list(filter(lambda x : x == ")", text_list)))
+
+    text_list_two = text.split(" ")
+
+    long_words = len(list(filter(lambda x : len(x) > 6, text_list_two)))
+
+    text_ = text.strip()
+
+    text_ = re.sub(r"[0-9]", "@", text_, flags=re.M)
+
+    not_only_alpha = ""
+
+    extra_spaces = False
+
+    for x in text_:
+
+        if x == "@":
+            not_only_alpha = "ok"
+        
+    i = 0
+    while i < len(text):
+
+        if text[i] == " " and text[i+1] == " ":
+            extra_spaces = True
+        
+        if text[i] == " " and text[i-1] == " ":
+            extra_spaces = True
+
+        i+=1
+    
+    if dashes_ai > 1:
+        return "AI"
+    
+    if par_ai_open == par_ai_close:
+        if par_ai_open > 1:
+            return "AI"
+
+    if long_words > 2:
+        return "AI"
+
+    return "Human"
+
+print(detect_ai("The quick brown fox jumped over the lazy dog.")) # Human
