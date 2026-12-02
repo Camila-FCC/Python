@@ -1,0 +1,10 @@
+def to_snake(camel):
+
+    for item in camel:
+        if item == item.upper():
+            char = "_" + item.lower()
+            camel = camel.replace(item, char)
+        
+    return camel
+
+print(to_snake("helloWorld"))
