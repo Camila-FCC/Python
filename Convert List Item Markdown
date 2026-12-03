@@ -1,0 +1,34 @@
+import re
+def convert_list_item(markdown):
+
+    #valid_1 = len(re.findall(r"^\s*", markdown)) >= 0
+
+    valid_1 = len(re.findall(r"^(\s*\d+\.)", markdown)) > 0
+
+    if valid_1 == False:
+        return "Invalid format"
+
+    valid_2 = re.sub(r"^\s*\d*\.*", "", markdown)
+
+    valid_2 = re.sub(r"^\s*", "", valid_2)
+
+    return "<li>" + valid_2 + "</li>"
+
+
+print(convert_list_item("1. My item"))
+# should return "<li>My item</li>"
+
+print(convert_list_item(" 1.  Another item"))
+# should return "<li>Another item</li>"
+
+print(convert_list_item("1 . invalid item"))
+# should return "Invalid format"
+
+print(convert_list_item("2. list item text"))
+# should return "<li>list item text</li>"
+
+print(convert_list_item(". invalid again"))
+# should return "Invalid format"
+
+print(convert_list_item("A. last invalid"))
+# should return "Invalid format"
