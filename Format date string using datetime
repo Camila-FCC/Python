@@ -1,0 +1,32 @@
+from datetime import datetime
+
+def format_date(date_string):
+
+    date_copy = date_string
+
+    date_string = date_string.split(" ")
+
+    year = date_string[2]
+
+    # This was my choice.
+    # I could format years with values less than 100 (with 2 digits or with 1 digit), for sure, but I didn't want;
+    # This activity works with 3 digits year or 4 digits year.
+    if(len(str(year)) < 3): 
+        return "Year must have 3 or 4 digits"
+
+    if len(str(year)) < 4:
+        year = "0" + str(year)
+        new_date = f'{date_string[0]} {date_string[1]} {year}'
+        d = datetime.strptime(new_date, "%B %d, %Y")
+        return d.strftime("%Y-%m-%d")
+    
+    date = datetime.strptime(date_copy, "%B %d, %Y")
+    
+    return date.strftime("%Y-%m-%d")
+
+
+print(format_date("September 7, 512"))
+# "512-09-07"
+
+print(format_date("January 1, 2000"))
+# "2000-01-01"
