@@ -1,0 +1,25 @@
+import re
+
+def compress_string(sentence):
+
+    sentence_list = sentence.split(" ")
+
+    for word in sentence_list:
+
+        if len(list(filter(lambda x : x == word, sentence_list))) > 1:
+
+            sentence = sentence.replace(word, word + '(' + str(len(list(filter(lambda x : x == word, sentence_list)))) + ')')
+
+    sentence_list = sentence.split(" ")
+
+    sentence_list = list(dict.fromkeys(sentence_list))
+
+    sentence_str = " ".join(sentence_list)
+
+    result = re.sub(r'\)\(\d+', "", sentence_str, flags=re.M | re.I)
+
+    return result
+
+
+print(compress_string("one one three and to the the the the"))
+# "one(2) three and to the(4)"
