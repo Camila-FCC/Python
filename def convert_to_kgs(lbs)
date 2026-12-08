@@ -1,0 +1,18 @@
+def convert_to_kgs(lbs):
+
+    pound = 0.453592
+    # 1 pound in kilograms
+
+    kgs = f"{(lbs * pound):.2f}"
+
+    s1 = "" if lbs == 1 else "s"
+
+    s2 = "" if kgs == 1 or kgs == "1.00" else "s"
+
+    result = f"{lbs} pound{s1} equals {kgs} kilogram{s2}."
+
+    return result
+
+
+print(convert_to_kgs(1))
+# "1 pound equals 0.45 kilograms."
