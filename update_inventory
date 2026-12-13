@@ -1,0 +1,41 @@
+def update_inventory(inventory, shipment):
+
+    #shipment data:
+    items_to_add = []
+    qtde_to_add = []
+    #they have the same index position
+    #qtde matches item position
+
+    items_inventory = []
+    qtde_inventory = []
+
+    for row in shipment:
+        for item in row:
+            if isinstance(item, str):
+                items_to_add.append(item)
+            if isinstance(item, int):
+                qtde_to_add.append(item)
+    
+    i = 0
+
+    for row in inventory:
+        for item in row:
+            if isinstance(item, str):
+                items_inventory.append(item)
+            if isinstance(item, int):
+                qtde_inventory.append(item)
+    
+  
+    for item in items_to_add:
+        if item not in items_inventory:
+            inventory.append([qtde_to_add[i], item])
+        if item in items_inventory:
+            inventory[i][0] += qtde_to_add[i]
+ 
+
+        i+=1
+
+    return inventory
+    #len(items_inventory) == len(items_to_add)
+
+print(update_inventory([[2, "apples"], [5, "bananas"]], [[1, "apples"], [3, "banana_s"]]))
