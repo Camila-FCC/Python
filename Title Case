@@ -1,0 +1,7 @@
+def title_case(title):
+
+    title = title.lower().split(" ")
+
+    title = list(map(lambda x : x[0].upper() + x[1:], title))
+
+    return " ".join(title)
