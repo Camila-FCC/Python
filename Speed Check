@@ -1,0 +1,11 @@
+def speed_check(speed_mph, speed_limit_kph):
+
+    mile = 1.60934 
+    # km
+
+    speed_mph *= mile
+    # convert to km
+
+    return "Not Speeding" if (speed_mph <= speed_limit_kph) else "Warning" if (speed_mph <= (speed_limit_kph + 5)) else "Ticket"
+
+print(speed_check(30, 70))
