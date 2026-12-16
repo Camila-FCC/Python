@@ -1,0 +1,9 @@
+def has_consonant_count(text, target):
+
+    text = list(text)
+    text_length = len(list(filter(lambda x : x not in "aeiou" and x.isalpha() == True, text)))
+
+    return text_length == target
+
+print(has_consonant_count("helloworld", 7))
+# True
