@@ -1,0 +1,8 @@
+import re
+def parse_blockquote(markdown):
+
+    markdown = re.sub(r"\s*\>\s+", "<blockquote>", markdown, re.M)
+
+    return markdown + "</blockquote>"
+
+print(parse_blockquote(" > This is also a quote"))
