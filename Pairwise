@@ -1,0 +1,19 @@
+import itertools
+from functools import reduce
+
+def pairwise(arr, target):
+
+    result = [[x + y, arr.index(x) + arr.index(y)] for x, y in itertools.combinations(arr, 2)]
+
+    indexes = []
+
+    for pair in result:
+        if pair[0] == target:
+            indexes.append(pair[1])
+
+    conclusion = int(reduce(lambda x, y : x + y, indexes))
+
+    return conclusion
+    
+print(pairwise([2, 3, 4, 6, 8], 10)) 
+# 9
