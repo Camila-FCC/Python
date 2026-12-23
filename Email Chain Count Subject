@@ -1,0 +1,8 @@
+def email_chain_count(subject):
+
+    subject = subject.lower().replace("fw:", "#").replace("fwd:", "#").replace("re:", "#")
+
+    final = list(subject)
+    result = len(list(filter(lambda x : x == "#", final)))
+
+    return result
