@@ -1,0 +1,13 @@
+def parse_image(markdown):
+
+    alt_text = markdown[2:(markdown.index("]"))]
+
+    print(alt_text)
+
+    img_src = markdown[(markdown.index("(")+1):(markdown.index(")"))]
+    
+    print(img_src)
+
+    return f'<img src="{img_src}" alt="{alt_text}">'
+
+print(parse_image("![Cute cat](cat.png)"))
